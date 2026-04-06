@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- saved from url=(0091)https://cdpn.io/cpe/boomboom/index.html?key=index.html-de6ecad0-14f6-0c30-b40d-37ef2c073ca0 -->
+<html lang="en" class=""><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="shortcut icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico">
+  <link rel="mask-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111">
+  <link rel="canonical" href="https://codepen.io/Daniel-Ahijah-Shunom/pen/RNGBaBB">
+
+  
+  
+
+  <style id="INLINE_PEN_STYLESHEET_ID">
+    :root {
+    --bg: #faf9f6; /* Off-white/Bone */
+    --text: #1a1a1a;
+    --accent: #8b735b; /* Earthy Gold/Taupe */
+    --surface: rgba(255, 255, 255, 0.8);
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+    --bg: #121212;
+    --text: #e0e0e0;
+    --accent: #d4bc9d;
+    --surface: rgba(30, 30, 30, 0.8);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: var(--transition);
+    line-height: 1.6;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 10%;
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: bold; }
+.logo span { color: var(--accent); font-weight: 300; }
+
+.nav-links { list-style: none; display: flex; gap: 2rem; }
+.nav-links a { text-decoration: none; color: var(--text); font-weight: 400; font-size: 0.9rem; letter-spacing: 1px; }
+
+#theme-toggle {
+    background: none; border: 1px solid var(--accent); padding: 8px; border-radius: 50%; cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at top right, #e8e4de, transparent);
+}
+
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 5rem; margin-bottom: 1rem; }
+.hero h1 span { color: var(--accent); font-style: italic; }
+
+.btn-primary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--text);
+    color: var(--bg);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+/* Chatbot UI */
+#chat-widget {
+    position: fixed; bottom: 30px; right: 30px;
+    width: 350px; background: var(--surface);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(139, 115, 91, 0.3);
+    border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden; transition: var(--transition);
+}
+
+.chat-minimized { height: 60px; width: 200px !important; }
+
+.chat-header {
+    background: var(--accent); color: white; padding: 15px 20px;
+    display: flex; justify-content: space-between; cursor: pointer;
+}
+
+.chat-body { height: 300px; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+
+.message { padding: 10px 15px; border-radius: 15px; max-width: 80%; font-size: 0.9rem; }
+.message.bot { background: rgba(139, 115, 91, 0.1); align-self: flex-start; }
+.message.user { background: var(--accent); color: white; align-self: flex-end; }
+
+.chat-input-area { padding: 15px; display: flex; gap: 10px; border-top: 1px solid rgba(0,0,0,0.05); }
+.chat-input-area input { flex: 1; border: none; background: transparent; color: var(--text); outline: none; }
+  </style>
+
+  
+<script src="./stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js.download"></script>
+<script src="./iframeConsoleRunner-100b2a29d7a68d0f5c9eb0b3f9e63783410ea00dcab106def20a0ab3cf4a8804.js.download"></script>
+<script src="./iframeRuntimeErrors-4f205f2c14e769b448bcf477de2938c681660d5038bc464e3700256713ebe261.js.download"></script>
+</head>
+
+<body>
+  
+
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abbys Aura &amp; Attire | Timeless Elegance</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="./css2" rel="stylesheet">
+
+
+    <header>
+        <nav>
+            <div class="logo">ABBYS <span>Aura &amp; Attire</span></div>
+            <ul class="nav-links">
+                <li><a href="https://cdpn.io/cpe/boomboom/index.html?key=index.html-de6ecad0-14f6-0c30-b40d-37ef2c073ca0#fabrics">Fabrics</a></li>
+                <li><a href="https://cdpn.io/cpe/boomboom/index.html?key=index.html-de6ecad0-14f6-0c30-b40d-37ef2c073ca0#cosmetics">Cosmetics</a></li>
+                <li><a href="https://cdpn.io/cpe/boomboom/index.html?key=index.html-de6ecad0-14f6-0c30-b40d-37ef2c073ca0#about">About</a></li>
+            </ul>
+            <button id="theme-toggle" aria-label="Toggle Dark Mode">
+                <span class="mode-icon">🌙</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Redefine Your <span>Aura</span>.</h1>
+                <p>Curated luxury fabrics, cosmetics, and accessories for the modern icon.</p>
+                <div class="cta-group">
+                    <a href="https://cdpn.io/cpe/boomboom/index.html?key=index.html-de6ecad0-14f6-0c30-b40d-37ef2c073ca0#shop" class="btn-primary">Explore Collection</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="chat-widget" class="chat-minimized">
+        <div class="chat-header" onclick="toggleChat()">
+            <span>Virtual Assistant</span>
+            <button id="close-chat">—</button>
+        </div>
+        <div id="chat-body" class="chat-body">
+            <div class="message bot">Welcome to Abbys Aura &amp; Attire. How can I help you today?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="user-input" placeholder="Ask about our fabrics...">
+            <button id="mic-btn" title="Voice Mode">🎤</button>
+            <button id="send-btn">Send</button>
+        </div>
+    </div>
+
+    <script src="./script.js.download"></script>
+
+
+  
+  <script src="./pen.js.download" crossorigin=""></script>
+
+
+</body></html>

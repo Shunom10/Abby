@@ -1,0 +1,86 @@
+// 1. Dark Mode Toggle Logic
+const themeToggle = document.getElementById('theme-toggle');
+const body = document.documentElement;
+
+themeToggle.addEventListener('click', () => {
+  const isDark = body.getAttribute('data-theme') === 'dark';
+  body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeToggle.querySelector('.mode-icon').textContent = isDark ? '🌙' : '☀️';
+});
+
+// 2. Chatbot UI Logic
+function toggleChat() {
+  document.getElementById('chat-widget').classList.toggle('chat-minimized');
+}
+
+// 3. Voice Mode (Web Speech API)
+const micBtn = document.getElementById('mic-btn');
+const userInput = document.getElementById('user-input');
+
+if ('webkitSpeechRecognition' in window) {
+  const recognition = new webkitSpeechRecognition();
+  recognition.continuous = false;
+  recognition.lang = 'en-US';
+
+  micBtn.addEventListener('click', () => {
+    micBtn.style.color = 'red';
+    recognition.start();
+  });
+
+  recognition.onresult = event => {
+    const transcript = event.results[0][0].transcript;
+    userInput.value = transcript;
+    micBtn.style.color = '';
+    sendMessage(); // Auto-send after speaking
+  };
+
+  recognition.onerror = () => {micBtn.style.color = '';};
+}
+
+// 4. Gemini API Integration (Placeholder logic)
+async function callGemini(message) {
+  // Replace with your actual backend endpoint or secure API call
+  const API_KEY = "YOUR_GEMINI_API_KEY";
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${API_KEY}`;
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: message }] }] }) });
+
+
+
+  const data = await response.json();
+  return data.candidates[0].content.parts[0].text;
+}
+
+// 5. Sending Messages
+const sendBtn = document.getElementById('send-btn');
+const chatBody = document.getElementById('chat-body');
+
+async function sendMessage() {
+  const text = userInput.value.trim();
+  if (!text) return;
+
+  appendMessage('user', text);
+  userInput.value = '';
+
+  try {
+    const botResponse = await callGemini(text);
+    appendMessage('bot', botResponse);
+  } catch (error) {
+    appendMessage('bot', "I'm having trouble connecting. Please try again soon.");
+  }
+}
+
+function appendMessage(sender, text) {
+  const msgDiv = document.createElement('div');
+  msgDiv.className = `message ${sender}`;
+  msgDiv.textContent = text;
+  chatBody.appendChild(msgDiv);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+sendBtn.addEventListener('click', sendMessage);
+userInput.addEventListener('keypress', e => {if (e.key === 'Enter') sendMessage();});
